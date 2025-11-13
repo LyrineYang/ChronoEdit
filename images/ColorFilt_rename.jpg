@@ -1,0 +1,48 @@
+import os
+
+# 1. 设定目标路径
+# 请确保这个路径是正确的
+target_directory = r"D:\WYS\Visual_Intelligence\Samples\ColorFilt\color_filt"
+
+# 2. 定义要添加的前缀
+prefix_to_add = "color_filt_"
+
+def add_prefix_to_files(directory, prefix):
+    """
+    遍历目录下的所有文件，在文件名前添加指定的前缀。
+    """
+    print(f"开始处理目录：{directory}\n")
+    
+    # 检查路径是否存在
+    if not os.path.isdir(directory):
+        print(f"错误：路径不存在或不是一个目录: {directory}")
+        return
+
+    # 遍历目录中的所有条目
+    for filename in os.listdir(directory):
+        # 构造完整文件路径
+        old_filepath = os.path.join(directory, filename)
+
+        # 只处理文件，跳过子目录
+        if os.path.isdir(old_filepath):
+            continue
+
+        # 构造新的文件名
+        # 检查是否已经包含了前缀，避免重复添加
+        if not filename.startswith(prefix):
+            new_filename = prefix + filename
+            new_filepath = os.path.join(directory, new_filename)
+            
+            # 执行重命名
+            try:
+                os.rename(old_filepath, new_filepath)
+                print(f"重命名成功：\n  原文件: {filename}\n  新文件: {new_filename}\n")
+            except Exception as e:
+                print(f"重命名文件 {filename} 失败: {e}\n")
+        else:
+            print(f"跳过文件 {filename}：已包含前缀 '{prefix}'。\n")
+
+
+# 运行函数
+add_prefix_to_files(target_directory, prefix_to_add)
+print("所有文件处理完成。")

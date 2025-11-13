@@ -1,0 +1,56 @@
+import os
+
+# 1. 设定目标路径
+# 请确保这个路径是正确的，即 'D:\WYS\Visual_Intelligence\Samples\Camouflage\dataset'
+target_directory = r"D:\WYS\Visual_Intelligence\Samples\Camouflage\dataset"
+
+def rename_files(directory):
+    """
+    遍历目录下的所有文件，重命名为：
+    文件名前3个字符 + 文件名后4个字符 (不包含后缀) + 后缀
+    """
+    print(f"开始处理目录：{directory}\n")
+    
+    # 检查路径是否存在
+    if not os.path.isdir(directory):
+        print(f"错误：路径不存在或不是一个目录: {directory}")
+        return
+
+    # 遍历目录中的所有条目
+    for filename in os.listdir(directory):
+        # 构造完整文件路径
+        old_filepath = os.path.join(directory, filename)
+
+        # 只处理文件，跳过子目录
+        if os.path.isdir(old_filepath):
+            continue
+
+        # 分离文件名和后缀
+        # 例如: 'example_file.jpg' -> ('example_file', '.jpg')
+        base_name, file_extension = os.path.splitext(filename)
+        
+        # 检查基本文件名长度是否足够
+        if len(base_name) >= 7: # 3个前缀 + 4个后缀 = 7
+            # 截取新文件名部分
+            prefix = base_name[:3]     # 前3个字符
+            suffix = base_name[-4:]    # 后4个字符
+            new_base_name = prefix + suffix
+            
+            # 构造新的完整文件名（包括后缀）
+            new_filename = new_base_name + file_extension
+            new_filepath = os.path.join(directory, new_filename)
+            
+            # 执行重命名
+            try:
+                os.rename(old_filepath, new_filepath)
+                print(f"重命名成功：\n  原文件: {filename}\n  新文件: {new_filename}\n")
+            except Exception as e:
+                print(f"重命名文件 {filename} 失败: {e}\n")
+
+        else:
+            print(f"跳过文件 {filename}：基本文件名 '{base_name}' 长度不足7个字符，无法截取。\n")
+
+
+# 运行函数
+rename_files(target_directory)
+print("所有文件处理完成。")

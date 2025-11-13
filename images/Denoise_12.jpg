@@ -1,0 +1,25 @@
+import os
+
+# 目标文件夹路径
+folder = r"D:\WYS\Visual_Intelligence\Samples\Denoise\gt"
+
+# 获取所有文件（排除文件夹）
+files = [f for f in os.listdir(folder) if os.path.isfile(os.path.join(folder, f))]
+files.sort()  # 按文件名排序
+
+# 遍历并重命名
+for i, filename in enumerate(files, start=1):
+    name, ext = os.path.splitext(filename)
+    new_name = f"{i}_gt{ext}"  # 生成新文件名
+    old_path = os.path.join(folder, filename)
+    new_path = os.path.join(folder, new_name)
+
+    # 如果目标文件名已存在，防止覆盖
+    if os.path.exists(new_path):
+        print(f"⚠️ 跳过：{new_name} 已存在")
+        continue
+
+    os.rename(old_path, new_path)
+    print(f"✅ {filename} → {new_name}")
+
+print("重命名完成！")
